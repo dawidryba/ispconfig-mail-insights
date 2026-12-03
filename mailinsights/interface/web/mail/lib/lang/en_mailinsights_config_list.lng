@@ -1,0 +1,8 @@
+<?php
+$wb['list_head_txt'] = 'Mail Insights settings';
+$wb['list_desc_txt'] = 'Send limit and alert thresholds per mail server. Servers without an entry use the defaults: no send limit, alert at 300 messages or 100 failed logins per hour, no automatic blocking.';
+$wb['server_id_txt'] = 'Server';
+$wb['ratelimit_per_hour_txt'] = 'Send limit per hour';
+$wb['alert_sent_per_hour_txt'] = 'Alert at messages per hour';
+$wb['auto_disable_smtp_txt'] = 'Block SMTP automatically';
+$wb['add_new_record_txt'] = 'Add settings for a server';

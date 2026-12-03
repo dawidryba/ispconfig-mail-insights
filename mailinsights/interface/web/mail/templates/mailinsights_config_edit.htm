@@ -1,0 +1,49 @@
+<div class="form-group">
+    <label for="server_id" class="col-sm-3 control-label">{tmpl_var name='server_id_txt'}</label>
+    <div class="col-sm-9">
+        <select name="server_id" id="server_id" class="form-control">{tmpl_var name='server_id'}</select>
+        <p class="formHint">{tmpl_var name='server_id_hint_txt'}</p>
+    </div>
+</div>
+<div class="form-group">
+    <label for="ratelimit_per_hour" class="col-sm-3 control-label">{tmpl_var name='ratelimit_per_hour_txt'}</label>
+    <div class="col-sm-9">
+        <input type="text" name="ratelimit_per_hour" id="ratelimit_per_hour" value="{tmpl_var name='ratelimit_per_hour'}" class="form-control" />
+        <p class="formHint">{tmpl_var name='ratelimit_per_hour_hint_txt'}</p>
+    </div>
+</div>
+<div class="form-group">
+    <label for="alert_sent_per_hour" class="col-sm-3 control-label">{tmpl_var name='alert_sent_per_hour_txt'}</label>
+    <div class="col-sm-9">
+        <input type="text" name="alert_sent_per_hour" id="alert_sent_per_hour" value="{tmpl_var name='alert_sent_per_hour'}" class="form-control" />
+        <p class="formHint">{tmpl_var name='alert_sent_per_hour_hint_txt'}</p>
+    </div>
+</div>
+<div class="form-group">
+    <label for="alert_failed_per_hour" class="col-sm-3 control-label">{tmpl_var name='alert_failed_per_hour_txt'}</label>
+    <div class="col-sm-9">
+        <input type="text" name="alert_failed_per_hour" id="alert_failed_per_hour" value="{tmpl_var name='alert_failed_per_hour'}" class="form-control" />
+        <p class="formHint">{tmpl_var name='alert_failed_per_hour_hint_txt'}</p>
+    </div>
+</div>
+<div class="form-group">
+    <label for="auto_disable_smtp" class="col-sm-3 control-label">{tmpl_var name='auto_disable_smtp_txt'}</label>
+    <div class="col-sm-9">
+        {tmpl_var name='auto_disable_smtp'}
+        <p class="formHint">{tmpl_var name='auto_disable_smtp_hint_txt'}</p>
+    </div>
+</div>
+<div class="form-group">
+    <label for="notify_email" class="col-sm-3 control-label">{tmpl_var name='notify_email_txt'}</label>
+    <div class="col-sm-9">
+        <input type="text" name="notify_email" id="notify_email" value="{tmpl_var name='notify_email'}" class="form-control" />
+        <p class="formHint">{tmpl_var name='notify_email_hint_txt'}</p>
+    </div>
+</div>
+
+<input type="hidden" name="id" value="{tmpl_var name='id'}">
+
+<div class="clear"><div class="right">
+    <button class="btn btn-default formbutton-success" type="button" value="{tmpl_var name='btn_save_txt'}" data-submit-form="pageForm" data-form-action="mail/mailinsights_config_edit.php">{tmpl_var name='btn_save_txt'}</button>
+    <button class="btn btn-default formbutton-default" type="button" value="{tmpl_var name='btn_cancel_txt'}" data-load-content="mail/mailinsights_config_list.php">{tmpl_var name='btn_cancel_txt'}</button>
+</div></div>

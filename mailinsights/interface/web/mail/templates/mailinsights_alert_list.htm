@@ -1,0 +1,53 @@
+<div class='page-header'>
+    <h1><tmpl_var name="list_head_txt"></h1>
+</div>
+<p><tmpl_var name="list_desc_txt"></p>
+<div class="table-wrapper marginTop15">
+<table class="table">
+    <thead class="dark form-group-sm">
+        <tr>
+            <th data-column="hour"><tmpl_var name="hour_txt"></th>
+            <th data-column="email"><tmpl_var name="email_txt"></th>
+            <th data-column="type"><tmpl_var name="type_txt"></th>
+            <th data-column="value"><tmpl_var name="value_txt"></th>
+            <th data-column="threshold"><tmpl_var name="threshold_txt"></th>
+            <th data-column="action"><tmpl_var name="action_txt"></th>
+            <th class="small-col text-right">{tmpl_var name='search_limit'}</th>
+        </tr>
+        <tr>
+            <td></td>
+            <td><input class="form-control" type="text" name="search_email" value="{tmpl_var name='search_email'}" /></td>
+            <td><select class="form-control" name="search_type">{tmpl_var name='search_type'}</select></td>
+            <td></td>
+            <td></td>
+            <td><select class="form-control" name="search_action">{tmpl_var name='search_action'}</select></td>
+            <td class="text-right">
+                <button type="button" class="btn btn-default formbutton-default formbutton-narrow" name="Filter" id="Filter" value="{tmpl_var name="filter_txt"}" data-submit-form="pageForm" data-form-action="mail/mailinsights_alert_list.php"><span class="icon icon-filter"></span></button>
+            </td>
+        </tr>
+    </thead>
+    <tbody>
+        <tmpl_loop name="records">
+            <tr>
+                <td>{tmpl_var name="hour"}</td>
+                <td><a href="#" data-load-content="mail/mailinsights_mailbox.php?id={tmpl_var name='mailuser_id'}">{tmpl_var name="email"}</a></td>
+                <td>{tmpl_var name="type"}</td>
+                <td>{tmpl_var name="value"}</td>
+                <td>{tmpl_var name="threshold"}</td>
+                <td>{tmpl_var name="action"}</td>
+                <td></td>
+            </tr>
+        </tmpl_loop>
+        <tmpl_unless name="records">
+            <tr class="tbl_row_noresults tbl_row_<tmpl_if name='__EVEN__'}even<tmpl_else>uneven</tmpl_if>">
+                <td colspan="7">{tmpl_var name='globalsearch_noresults_text_txt'}</td>
+            </tr>
+        </tmpl_unless>
+    </tbody>
+    <tfoot>
+        <tr>
+            <td colspan="7"><tmpl_var name="paging"></td>
+        </tr>
+    </tfoot>
+</table>
+</div>

@@ -1,0 +1,5 @@
+<?php
+$wb['list_head_txt'] = 'Statystyki skrzynek';
+$wb['list_desc_txt'] = 'Ruch, spam, logowania i zajętość każdej skrzynki.';
+$wb['email_txt'] = 'Skrzynka';
+$wb['server_id_txt'] = 'Serwer';

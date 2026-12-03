@@ -1,0 +1,25 @@
+<?php
+$wb['list_head_txt'] = 'Wyszukiwarka wiadomości';
+$wb['list_desc_txt'] = 'Gdzie trafiła wiadomość? Status doręczenia wiadomości z ostatnich 30 dni. Tematy i treść nie są zapisywane.';
+$wb['tstamp_txt'] = 'Czas';
+$wb['direction_txt'] = 'Kierunek';
+$wb['sender_txt'] = 'Nadawca';
+$wb['recipient_txt'] = 'Odbiorca';
+$wb['status_txt'] = 'Status';
+$wb['spam_score_txt'] = 'Wynik spamu';
+$wb['direction_in_txt'] = 'Przychodząca';
+$wb['direction_out_txt'] = 'Wychodząca';
+$wb['direction_reject_txt'] = 'Odrzucona przy odbiorze';
+$wb['status_sent_txt'] = 'Doręczona';
+$wb['status_deferred_txt'] = 'Odroczona (ponawianie)';
+$wb['status_bounced_txt'] = 'Zwrócona';
+$wb['status_rejected_txt'] = 'Odrzucona';
+$wb['relay_txt'] = 'Serwer docelowy';
+$wb['sasl_user_txt'] = 'Wysłana przez';
+$wb['allow_sender_txt'] = 'Zawsze przyjmuj tego nadawcę';
+$wb['block_sender_txt'] = 'Zawsze odrzucaj tego nadawcę';
+$wb['allowed_msg_txt'] = 'Nadawca dodany do białej listy. Filtr spamu zaktualizuje się w ciągu minuty.';
+$wb['blocked_msg_txt'] = 'Nadawca dodany do czarnej listy. Filtr spamu zaktualizuje się w ciągu minuty.';
+$wb['invalid_request_txt'] = 'Nie znaleziono wiadomości albo brak uprawnień.';
+$wb['no_spamfilter_user_txt'] = 'Ta skrzynka nie ma polityki filtra spamu. Najpierw ustaw ją w Email > Spamfilter > Users.';
+$wb['limit_spamfilter_wblist_txt'] = 'Osiągnięto limit wpisów białej/czarnej listy dla Twojego konta.';

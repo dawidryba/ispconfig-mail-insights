@@ -1,0 +1,29 @@
+<div class='page-header'>
+    <h1>{tmpl_var name='head_txt'}: {tmpl_var name='domain'}</h1>
+</div>
+<p>{tmpl_var name='intro_txt'} <code>{tmpl_var name='hostname'}</code> (<code>{tmpl_var name='server_ip'}</code>)</p>
+
+<tmpl_if name="error"><div id="errorMsg"><p>{tmpl_var name='error'}</p></div></tmpl_if>
+
+<div class="table-wrapper">
+<table class="table">
+    <thead class="dark">
+        <tr><th>{tmpl_var name='check_txt'}</th><th>{tmpl_var name='result_txt'}</th><th>{tmpl_var name='detail_txt'}</th></tr>
+    </thead>
+    <tbody>
+        <tmpl_loop name="results">
+        <tr class="{tmpl_var name='row_class'}">
+            <td>{tmpl_var name='check'}</td>
+            <td>{tmpl_var name='state'}</td>
+            <td style="word-break:break-all;"><code>{tmpl_var name='detail'}</code><tmpl_if name="advice"><br />{tmpl_var name='advice'}</tmpl_if></td>
+        </tr>
+        </tmpl_loop>
+    </tbody>
+</table>
+</div>
+
+<input type="hidden" name="id" value="{tmpl_var name='id'}">
+<div class="clear"><div class="right">
+    <button class="btn btn-default formbutton-success" type="button" value="{tmpl_var name='btn_recheck_txt'}" data-load-content="mail/mailinsights_domain.php?id={tmpl_var name='id'}">{tmpl_var name='btn_recheck_txt'}</button>
+    <button class="btn btn-default formbutton-default" type="button" value="{tmpl_var name='btn_back_txt'}" data-load-content="mail/mailinsights_domain_list.php">{tmpl_var name='btn_back_txt'}</button>
+</div></div>

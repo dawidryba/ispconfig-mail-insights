@@ -1,0 +1,16 @@
+<?php
+$wb['server_id_txt'] = 'Server';
+$wb['server_id_hint_txt'] = 'One entry per mail server.';
+$wb['ratelimit_per_hour_txt'] = 'Send limit per mailbox and hour';
+$wb['ratelimit_per_hour_hint_txt'] = 'Messages an authenticated mailbox may send per hour (rspamd ratelimit). Further messages are temporarily rejected. 0 = no limit.';
+$wb['alert_sent_per_hour_txt'] = 'Alert at messages sent per hour';
+$wb['alert_sent_per_hour_hint_txt'] = 'Raise an alert when a mailbox sends at least this many messages in one hour. 0 = off.';
+$wb['alert_failed_per_hour_txt'] = 'Alert at failed logins per hour';
+$wb['alert_failed_per_hour_hint_txt'] = 'Raise an alert when a mailbox gets at least this many failed IMAP, POP3 or SMTP logins in one hour. 0 = off.';
+$wb['auto_disable_smtp_txt'] = 'Block SMTP automatically';
+$wb['auto_disable_smtp_hint_txt'] = 'On a sending alert or send limit hit, disable SMTP for the mailbox (Email > Mailbox > Options). Receiving and IMAP/POP3 keep working.';
+$wb['notify_email_txt'] = 'Notification email';
+$wb['notify_email_hint_txt'] = 'Alerts are sent to this address. Empty = alerts are only shown in the panel.';
+$wb['server_id_error_unique'] = 'There are already settings for this server.';
+$wb['number_error_range'] = 'Enter a number from 0 to 100000.';
+$wb['notify_email_error_isemail'] = 'Invalid email address.';

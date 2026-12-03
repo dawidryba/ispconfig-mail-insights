@@ -1,0 +1,16 @@
+<?php
+$wb['server_id_txt'] = 'Server';
+$wb['server_id_hint_txt'] = 'Ein Eintrag pro Mailserver.';
+$wb['ratelimit_per_hour_txt'] = 'Sendelimit pro Postfach und Stunde';
+$wb['ratelimit_per_hour_hint_txt'] = 'Nachrichten, die ein angemeldetes Postfach pro Stunde senden darf (rspamd-Ratelimit). Weitere werden vorübergehend abgelehnt. 0 = kein Limit.';
+$wb['alert_sent_per_hour_txt'] = 'Warnung ab gesendeten Nachrichten pro Stunde';
+$wb['alert_sent_per_hour_hint_txt'] = 'Warnung, wenn ein Postfach in einer Stunde mindestens so viele Nachrichten sendet. 0 = aus.';
+$wb['alert_failed_per_hour_txt'] = 'Warnung ab fehlgeschlagenen Anmeldungen pro Stunde';
+$wb['alert_failed_per_hour_hint_txt'] = 'Warnung, wenn ein Postfach in einer Stunde mindestens so viele fehlgeschlagene IMAP-, POP3- oder SMTP-Anmeldungen hat. 0 = aus.';
+$wb['auto_disable_smtp_txt'] = 'SMTP automatisch sperren';
+$wb['auto_disable_smtp_hint_txt'] = 'Bei einer Sendewarnung oder erreichtem Limit SMTP für das Postfach deaktivieren (E-Mail > Postfach > Optionen). Empfang und IMAP/POP3 funktionieren weiter.';
+$wb['notify_email_txt'] = 'Benachrichtigungs-E-Mail';
+$wb['notify_email_hint_txt'] = 'Warnungen werden an diese Adresse gesendet. Leer = nur im Panel anzeigen.';
+$wb['server_id_error_unique'] = 'Für diesen Server gibt es bereits Einstellungen.';
+$wb['number_error_range'] = 'Geben Sie eine Zahl von 0 bis 100000 ein.';
+$wb['notify_email_error_isemail'] = 'Ungültige E-Mail-Adresse.';

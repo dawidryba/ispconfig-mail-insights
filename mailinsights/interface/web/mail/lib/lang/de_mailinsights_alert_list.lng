@@ -1,0 +1,13 @@
+<?php
+$wb['list_head_txt'] = 'Warnungen';
+$wb['list_desc_txt'] = 'Postfächer mit ungewöhnlich vielen gesendeten Nachrichten, erreichtem Sendelimit oder vielen fehlgeschlagenen Anmeldungen.';
+$wb['hour_txt'] = 'Stunde';
+$wb['email_txt'] = 'Postfach';
+$wb['type_txt'] = 'Warnung';
+$wb['value_txt'] = 'Wert';
+$wb['threshold_txt'] = 'Schwelle';
+$wb['action_txt'] = 'Aktion';
+$wb['type_sent_txt'] = 'Viele Nachrichten gesendet';
+$wb['type_ratelimited_txt'] = 'Sendelimit erreicht';
+$wb['type_auth_failed_txt'] = 'Viele fehlgeschlagene Anmeldungen';
+$wb['action_smtp_disabled_txt'] = 'SMTP deaktiviert';

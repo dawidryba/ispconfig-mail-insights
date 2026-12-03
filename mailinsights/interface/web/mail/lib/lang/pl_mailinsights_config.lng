@@ -1,0 +1,16 @@
+<?php
+$wb['server_id_txt'] = 'Serwer';
+$wb['server_id_hint_txt'] = 'Jeden wpis na serwer pocztowy.';
+$wb['ratelimit_per_hour_txt'] = 'Limit wysyłki na skrzynkę i godzinę';
+$wb['ratelimit_per_hour_hint_txt'] = 'Ile wiadomości zalogowana skrzynka może wysłać w ciągu godziny (ratelimit rspamd). Kolejne są tymczasowo odrzucane. 0 = bez limitu.';
+$wb['alert_sent_per_hour_txt'] = 'Alarm od wysłanych wiadomości na godzinę';
+$wb['alert_sent_per_hour_hint_txt'] = 'Alarm, gdy skrzynka wyśle co najmniej tyle wiadomości w ciągu godziny. 0 = wyłączony.';
+$wb['alert_failed_per_hour_txt'] = 'Alarm od nieudanych logowań na godzinę';
+$wb['alert_failed_per_hour_hint_txt'] = 'Alarm, gdy skrzynka ma co najmniej tyle nieudanych logowań IMAP, POP3 lub SMTP w ciągu godziny. 0 = wyłączony.';
+$wb['auto_disable_smtp_txt'] = 'Automatyczna blokada SMTP';
+$wb['auto_disable_smtp_hint_txt'] = 'Przy alarmie wysyłki lub przekroczeniu limitu wyłącz SMTP dla skrzynki (Email > Mailbox > Options). Odbiór i IMAP/POP3 działają dalej.';
+$wb['notify_email_txt'] = 'Email do powiadomień';
+$wb['notify_email_hint_txt'] = 'Alarmy są wysyłane na ten adres. Puste = alarmy tylko w panelu.';
+$wb['server_id_error_unique'] = 'Ten serwer ma już ustawienia.';
+$wb['number_error_range'] = 'Podaj liczbę od 0 do 100000.';
+$wb['notify_email_error_isemail'] = 'Nieprawidłowy adres email.';

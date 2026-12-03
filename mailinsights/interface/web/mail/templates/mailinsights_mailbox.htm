@@ -1,0 +1,111 @@
+<div class='page-header'>
+    <h1>{tmpl_var name='head_txt'}: {tmpl_var name='email'}</h1>
+</div>
+
+<tmpl_if name="smtp_disabled"><div id="errorMsg"><p>{tmpl_var name='smtp_disabled_notice_txt'}</p></div></tmpl_if>
+
+<p>
+    <tmpl_if name="range_24h"><b>{tmpl_var name='range_24h_txt'}</b><tmpl_else><a href="#" data-load-content="mail/mailinsights_mailbox.php?id={tmpl_var name='id'}&range=24h">{tmpl_var name='range_24h_txt'}</a></tmpl_if> |
+    <tmpl_if name="range_7d"><b>{tmpl_var name='range_7d_txt'}</b><tmpl_else><a href="#" data-load-content="mail/mailinsights_mailbox.php?id={tmpl_var name='id'}&range=7d">{tmpl_var name='range_7d_txt'}</a></tmpl_if> |
+    <tmpl_if name="range_30d"><b>{tmpl_var name='range_30d_txt'}</b><tmpl_else><a href="#" data-load-content="mail/mailinsights_mailbox.php?id={tmpl_var name='id'}&range=30d">{tmpl_var name='range_30d_txt'}</a></tmpl_if>
+</p>
+
+<div class="table-wrapper">
+<table class="table">
+    <tbody>
+        <tr><td>{tmpl_var name='sent_txt'}</td><td>{tmpl_var name='total_sent'} ({tmpl_var name='total_sent_bytes'})</td></tr>
+        <tr><td>{tmpl_var name='received_txt'}</td><td>{tmpl_var name='total_received'} ({tmpl_var name='total_received_bytes'})</td></tr>
+        <tr><td>{tmpl_var name='spam_txt'}</td><td>{tmpl_var name='total_spam'}</td></tr>
+        <tr><td>{tmpl_var name='rejected_txt'}</td><td>{tmpl_var name='total_rejected'}</td></tr>
+        <tr><td>{tmpl_var name='bounced_txt'}</td><td>{tmpl_var name='total_bounced'}</td></tr>
+        <tr><td>{tmpl_var name='ratelimited_txt'}</td><td>{tmpl_var name='total_ratelimited'}</td></tr>
+        <tr><td>{tmpl_var name='auth_txt'}</td><td>{tmpl_var name='total_auth_ok'} / {tmpl_var name='total_auth_failed'}</td></tr>
+        <tr><td>{tmpl_var name='last_login_txt'}</td><td>{tmpl_var name='last_login'}</td></tr>
+        <tr><td>{tmpl_var name='usage_txt'}</td><td>{tmpl_var name='used'} / {tmpl_var name='quota'}</td></tr>
+    </tbody>
+</table>
+</div>
+
+<p>
+    <a href="#" data-load-content="mail/mailinsights_message_list.php?search_recipient={tmpl_var name='email_url'}&search_sender=&search_direction=&search_status=">{tmpl_var name='messages_in_txt'}</a> |
+    <a href="#" data-load-content="mail/mailinsights_message_list.php?search_sender={tmpl_var name='email_url'}&search_recipient=&search_direction=out&search_status=">{tmpl_var name='messages_out_txt'}</a>
+</p>
+
+<div style="padding-bottom:10px;"><canvas height="60" id="mailinsights_traffic_chart" style="background-color: white;"></canvas></div>
+<div style="padding-bottom:10px;"><canvas height="60" id="mailinsights_problem_chart" style="background-color: white;"></canvas></div>
+<div style="padding-bottom:10px;"><canvas height="60" id="mailinsights_auth_chart" style="background-color: white;"></canvas></div>
+<tmpl_if name="has_quota"><div style="padding-bottom:10px;"><canvas height="60" id="mailinsights_quota_chart" style="background-color: white;"></canvas></div></tmpl_if>
+<script>
+(function() {
+    if (typeof Chart === 'undefined') return;
+    function dataset(label, data, color) {
+        return { label: label, data: data, borderWidth: 1.5, pointRadius: 0, tension: 0.3, borderColor: color, backgroundColor: color.replace('rgb', 'rgba').replace(')', ', 0.15)'), fill: true };
+    }
+    function draw(id, labels, datasets) {
+        var canvas = document.getElementById(id);
+        if (!canvas) return;
+        new Chart(canvas.getContext('2d'), {
+            type: 'line',
+            data: { labels: labels, datasets: datasets },
+            options: {
+                animation: false,
+                interaction: { mode: 'index', intersect: false },
+                scales: { x: { ticks: { maxTicksLimit: 12, autoSkip: true } }, y: { beginAtZero: true } }
+            }
+        });
+    }
+    var labels = {tmpl_var name='chart_labels'};
+    draw('mailinsights_traffic_chart', labels, [
+        dataset('{tmpl_var name="sent_txt"}', {tmpl_var name='chart_sent'}, 'rgb(54, 162, 235)'),
+        dataset('{tmpl_var name="received_txt"}', {tmpl_var name='chart_received'}, 'rgb(75, 192, 192)')
+    ]);
+    draw('mailinsights_problem_chart', labels, [
+        dataset('{tmpl_var name="spam_txt"}', {tmpl_var name='chart_spam'}, 'rgb(255, 159, 64)'),
+        dataset('{tmpl_var name="rejected_txt"}', {tmpl_var name='chart_rejected'}, 'rgb(153, 102, 255)'),
+        dataset('{tmpl_var name="bounced_txt"}', {tmpl_var name='chart_bounced'}, 'rgb(255, 99, 132)'),
+        dataset('{tmpl_var name="ratelimited_txt"}', {tmpl_var name='chart_ratelimited'}, 'rgb(201, 203, 207)')
+    ]);
+    draw('mailinsights_auth_chart', labels, [
+        dataset('{tmpl_var name="auth_ok_txt"}', {tmpl_var name='chart_auth_ok'}, 'rgb(75, 192, 192)'),
+        dataset('{tmpl_var name="auth_failed_txt"}', {tmpl_var name='chart_auth_failed'}, 'rgb(255, 99, 132)')
+    ]);
+    var quotaUsed = {tmpl_var name='quota_used'};
+    var quotaLimit = {tmpl_var name='quota_limit_mb'};
+    var quotaSets = [dataset('{tmpl_var name="usage_mb_txt"}', quotaUsed, 'rgb(54, 162, 235)')];
+    if (quotaLimit !== null) quotaSets.push(Object.assign(dataset('{tmpl_var name="quota_mb_txt"}', quotaUsed.map(function() { return quotaLimit; }), 'rgb(255, 99, 132)'), { fill: false, borderDash: [4, 4] }));
+    draw('mailinsights_quota_chart', {tmpl_var name='quota_labels'}, quotaSets);
+})();
+</script>
+
+<p class="fieldset-legend">{tmpl_var name='logins_txt'}</p>
+<div class="table-wrapper">
+<table class="table">
+    <thead class="dark">
+        <tr><th>IP</th><th>{tmpl_var name='service_txt'}</th><th>{tmpl_var name='auth_ok_txt'}</th><th>{tmpl_var name='auth_failed_txt'}</th><th>{tmpl_var name='last_seen_txt'}</th></tr>
+    </thead>
+    <tbody>
+        <tmpl_loop name="logins">
+        <tr class="{tmpl_var name='row_class'}"><td>{tmpl_var name='ip'}</td><td>{tmpl_var name='service'}</td><td>{tmpl_var name='ok'}</td><td>{tmpl_var name='failed'}</td><td>{tmpl_var name='last'}</td></tr>
+        </tmpl_loop>
+        <tmpl_unless name="logins"><tr><td colspan="5">{tmpl_var name='no_data_txt'}</td></tr></tmpl_unless>
+    </tbody>
+</table>
+</div>
+
+<tmpl_if name="alerts">
+<p class="fieldset-legend">{tmpl_var name='alerts_txt'}</p>
+<div class="table-wrapper">
+<table class="table">
+    <tbody>
+        <tmpl_loop name="alerts">
+        <tr class="danger"><td>{tmpl_var name='hour'}</td><td>{tmpl_var name='type'}</td><td>{tmpl_var name='value'} / {tmpl_var name='threshold'}</td><td>{tmpl_var name='action'}</td></tr>
+        </tmpl_loop>
+    </tbody>
+</table>
+</div>
+</tmpl_if>
+
+<input type="hidden" name="id" value="{tmpl_var name='id'}">
+<div class="clear"><div class="right">
+    <button class="btn btn-default formbutton-default" type="button" value="{tmpl_var name='btn_back_txt'}" data-load-content="mail/mailinsights_mailbox_list.php">{tmpl_var name='btn_back_txt'}</button>
+</div></div>

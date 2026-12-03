@@ -1,0 +1,8 @@
+<?php
+$wb['list_head_txt'] = 'Mail-Insights-Einstellungen';
+$wb['list_desc_txt'] = 'Sendelimit und Warnschwellen pro Mailserver. Server ohne Eintrag verwenden die Standardwerte: kein Sendelimit, Warnung bei 300 Nachrichten oder 100 fehlgeschlagenen Anmeldungen pro Stunde, keine automatische Sperre.';
+$wb['server_id_txt'] = 'Server';
+$wb['ratelimit_per_hour_txt'] = 'Sendelimit pro Stunde';
+$wb['alert_sent_per_hour_txt'] = 'Warnung ab Nachrichten pro Stunde';
+$wb['auto_disable_smtp_txt'] = 'SMTP automatisch sperren';
+$wb['add_new_record_txt'] = 'Einstellungen für einen Server hinzufügen';

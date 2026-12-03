@@ -1,0 +1,5 @@
+<?php
+$wb['list_head_txt'] = 'Domain check';
+$wb['list_desc_txt'] = 'Checks MX, SPF, DKIM, DMARC, reverse DNS and blacklists of a mail domain.';
+$wb['domain_txt'] = 'Domain';
+$wb['server_id_txt'] = 'Server';

@@ -1,0 +1,5 @@
+<?php
+$wb['list_head_txt'] = 'Mailbox statistics';
+$wb['list_desc_txt'] = 'Traffic, spam, logins and storage of each mailbox.';
+$wb['email_txt'] = 'Mailbox';
+$wb['server_id_txt'] = 'Server';

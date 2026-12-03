@@ -1,0 +1,5 @@
+<?php
+$wb['list_head_txt'] = 'Postfachstatistik';
+$wb['list_desc_txt'] = 'Verkehr, Spam, Anmeldungen und Speicher jedes Postfachs.';
+$wb['email_txt'] = 'Postfach';
+$wb['server_id_txt'] = 'Server';

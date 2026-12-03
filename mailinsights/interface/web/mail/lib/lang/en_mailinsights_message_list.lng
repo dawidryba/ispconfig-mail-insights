@@ -1,0 +1,25 @@
+<?php
+$wb['list_head_txt'] = 'Message search';
+$wb['list_desc_txt'] = 'Where did a message go? Delivery status of messages from the last 30 days. Subjects and content are not stored.';
+$wb['tstamp_txt'] = 'Time';
+$wb['direction_txt'] = 'Direction';
+$wb['sender_txt'] = 'Sender';
+$wb['recipient_txt'] = 'Recipient';
+$wb['status_txt'] = 'Status';
+$wb['spam_score_txt'] = 'Spam score';
+$wb['direction_in_txt'] = 'Incoming';
+$wb['direction_out_txt'] = 'Outgoing';
+$wb['direction_reject_txt'] = 'Rejected on receipt';
+$wb['status_sent_txt'] = 'Delivered';
+$wb['status_deferred_txt'] = 'Deferred (retrying)';
+$wb['status_bounced_txt'] = 'Bounced';
+$wb['status_rejected_txt'] = 'Rejected';
+$wb['relay_txt'] = 'Relay';
+$wb['sasl_user_txt'] = 'Sent by';
+$wb['allow_sender_txt'] = 'Always accept this sender';
+$wb['block_sender_txt'] = 'Always reject this sender';
+$wb['allowed_msg_txt'] = 'Sender added to the whitelist. The spam filter is updated within a minute.';
+$wb['blocked_msg_txt'] = 'Sender added to the blacklist. The spam filter is updated within a minute.';
+$wb['invalid_request_txt'] = 'Message not found or no permission.';
+$wb['no_spamfilter_user_txt'] = 'This mailbox has no spam filter policy. Set one in Email > Spamfilter > Users first.';
+$wb['limit_spamfilter_wblist_txt'] = 'The max. number of white/blacklist entries for your account is reached.';

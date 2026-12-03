@@ -1,0 +1,8 @@
+<?php
+$wb['list_head_txt'] = 'Ustawienia Mail Insights';
+$wb['list_desc_txt'] = 'Limit wysyłki i progi alarmów dla serwerów pocztowych. Serwery bez wpisu używają wartości domyślnych: bez limitu wysyłki, alarm przy 300 wiadomościach lub 100 nieudanych logowaniach na godzinę, bez automatycznej blokady.';
+$wb['server_id_txt'] = 'Serwer';
+$wb['ratelimit_per_hour_txt'] = 'Limit wysyłki na godzinę';
+$wb['alert_sent_per_hour_txt'] = 'Alarm od wiadomości na godzinę';
+$wb['auto_disable_smtp_txt'] = 'Automatyczna blokada SMTP';
+$wb['add_new_record_txt'] = 'Dodaj ustawienia serwera';

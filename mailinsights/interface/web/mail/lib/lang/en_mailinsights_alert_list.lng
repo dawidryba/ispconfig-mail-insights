@@ -1,0 +1,13 @@
+<?php
+$wb['list_head_txt'] = 'Alerts';
+$wb['list_desc_txt'] = 'Mailboxes that sent unusually many messages, hit the send limit or got many failed logins.';
+$wb['hour_txt'] = 'Hour';
+$wb['email_txt'] = 'Mailbox';
+$wb['type_txt'] = 'Alert';
+$wb['value_txt'] = 'Value';
+$wb['threshold_txt'] = 'Threshold';
+$wb['action_txt'] = 'Action';
+$wb['type_sent_txt'] = 'Many messages sent';
+$wb['type_ratelimited_txt'] = 'Send limit reached';
+$wb['type_auth_failed_txt'] = 'Many failed logins';
+$wb['action_smtp_disabled_txt'] = 'SMTP disabled';

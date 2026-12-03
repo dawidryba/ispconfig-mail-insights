@@ -1,0 +1,25 @@
+<?php
+$wb['list_head_txt'] = 'Nachrichtensuche';
+$wb['list_desc_txt'] = 'Wo ist eine Nachricht gelandet? Zustellstatus der Nachrichten der letzten 30 Tage. Betreff und Inhalt werden nicht gespeichert.';
+$wb['tstamp_txt'] = 'Zeit';
+$wb['direction_txt'] = 'Richtung';
+$wb['sender_txt'] = 'Absender';
+$wb['recipient_txt'] = 'Empfänger';
+$wb['status_txt'] = 'Status';
+$wb['spam_score_txt'] = 'Spam-Score';
+$wb['direction_in_txt'] = 'Eingehend';
+$wb['direction_out_txt'] = 'Ausgehend';
+$wb['direction_reject_txt'] = 'Bei Annahme abgelehnt';
+$wb['status_sent_txt'] = 'Zugestellt';
+$wb['status_deferred_txt'] = 'Verzögert (wird wiederholt)';
+$wb['status_bounced_txt'] = 'Unzustellbar';
+$wb['status_rejected_txt'] = 'Abgelehnt';
+$wb['relay_txt'] = 'Relay';
+$wb['sasl_user_txt'] = 'Gesendet von';
+$wb['allow_sender_txt'] = 'Diesen Absender immer annehmen';
+$wb['block_sender_txt'] = 'Diesen Absender immer ablehnen';
+$wb['allowed_msg_txt'] = 'Absender zur Whitelist hinzugefügt. Der Spamfilter wird innerhalb einer Minute aktualisiert.';
+$wb['blocked_msg_txt'] = 'Absender zur Blacklist hinzugefügt. Der Spamfilter wird innerhalb einer Minute aktualisiert.';
+$wb['invalid_request_txt'] = 'Nachricht nicht gefunden oder keine Berechtigung.';
+$wb['no_spamfilter_user_txt'] = 'Dieses Postfach hat keine Spamfilter-Richtlinie. Legen Sie zuerst eine unter E-Mail > Spamfilter > Benutzer an.';
+$wb['limit_spamfilter_wblist_txt'] = 'Die maximale Anzahl an White-/Blacklist-Einträgen für Ihr Konto ist erreicht.';

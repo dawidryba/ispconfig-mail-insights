@@ -1,0 +1,5 @@
+<?php
+$wb['list_head_txt'] = 'Kontrola domen';
+$wb['list_desc_txt'] = 'Sprawdza MX, SPF, DKIM, DMARC, odwrotny DNS i czarne listy domeny pocztowej.';
+$wb['domain_txt'] = 'Domena';
+$wb['server_id_txt'] = 'Serwer';

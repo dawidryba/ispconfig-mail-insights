@@ -1,0 +1,13 @@
+<?php
+$wb['list_head_txt'] = 'Alarmy';
+$wb['list_desc_txt'] = 'Skrzynki, które wysłały nietypowo dużo wiadomości, przekroczyły limit wysyłki albo miały wiele nieudanych logowań.';
+$wb['hour_txt'] = 'Godzina';
+$wb['email_txt'] = 'Skrzynka';
+$wb['type_txt'] = 'Alarm';
+$wb['value_txt'] = 'Wartość';
+$wb['threshold_txt'] = 'Próg';
+$wb['action_txt'] = 'Działanie';
+$wb['type_sent_txt'] = 'Dużo wysłanych wiadomości';
+$wb['type_ratelimited_txt'] = 'Osiągnięty limit wysyłki';
+$wb['type_auth_failed_txt'] = 'Dużo nieudanych logowań';
+$wb['action_smtp_disabled_txt'] = 'SMTP wyłączony';

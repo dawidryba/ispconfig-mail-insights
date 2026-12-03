@@ -1,0 +1,70 @@
+<div class='page-header'>
+    <h1><tmpl_var name="list_head_txt"></h1>
+</div>
+<p><tmpl_var name="list_desc_txt"></p>
+<tmpl_if name="msg"><div id="OKMsg"><p>{tmpl_var name='msg'}</p></div></tmpl_if>
+<div class="table-wrapper marginTop15">
+<table class="table">
+    <thead class="dark form-group-sm">
+        <tr>
+            <th data-column="tstamp"><tmpl_var name="tstamp_txt"></th>
+            <th data-column="direction"><tmpl_var name="direction_txt"></th>
+            <th data-column="sender"><tmpl_var name="sender_txt"></th>
+            <th data-column="recipient"><tmpl_var name="recipient_txt"></th>
+            <th data-column="status"><tmpl_var name="status_txt"></th>
+            <th data-column="spam_score"><tmpl_var name="spam_score_txt"></th>
+            <th class="small-col text-right">{tmpl_var name='search_limit'}</th>
+        </tr>
+        <tr>
+            <td></td>
+            <td><select class="form-control" name="search_direction">{tmpl_var name='search_direction'}</select></td>
+            <td><input class="form-control" type="text" name="search_sender" value="{tmpl_var name='search_sender'}" /></td>
+            <td><input class="form-control" type="text" name="search_recipient" value="{tmpl_var name='search_recipient'}" /></td>
+            <td><select class="form-control" name="search_status">{tmpl_var name='search_status'}</select></td>
+            <td></td>
+            <td class="text-right">
+                <button type="button" class="btn btn-default formbutton-default formbutton-narrow" name="Filter" id="Filter" value="{tmpl_var name="filter_txt"}" data-submit-form="pageForm" data-form-action="mail/mailinsights_message_list.php"><span class="icon icon-filter"></span></button>
+            </td>
+        </tr>
+    </thead>
+    <tbody>
+        <tmpl_loop name="records">
+            <tr class="<tmpl_var name='status_class'>">
+                <td>{tmpl_var name="tstamp"}</td>
+                <td>{tmpl_var name="direction"}</td>
+                <td>{tmpl_var name="sender"}</td>
+                <td>{tmpl_var name="recipient"}</td>
+                <td>{tmpl_var name="status"}</td>
+                <td>{tmpl_var name="spam_score"}</td>
+                <td class="text-right">
+                    <tmpl_if name="can_wblist">
+                    <a class="btn btn-default formbutton-success formbutton-narrow" title="{tmpl_var name='allow_sender_txt'}" href="#" data-load-content="mail/mailinsights_wblist.php?id={tmpl_var name='id'}&wb=W&_csrf_id={tmpl_var name='csrf_id'}&_csrf_key={tmpl_var name='csrf_key'}"><span class="icon icon-check"></span></a>
+                    <a class="btn btn-default formbutton-danger formbutton-narrow" title="{tmpl_var name='block_sender_txt'}" href="#" data-load-content="mail/mailinsights_wblist.php?id={tmpl_var name='id'}&wb=B&_csrf_id={tmpl_var name='csrf_id'}&_csrf_key={tmpl_var name='csrf_key'}"><span class="icon icon-remove"></span></a>
+                    </tmpl_if>
+                </td>
+            </tr>
+            <tr class="<tmpl_var name='status_class'>">
+                <td colspan="7" style="font-size:12px;border-top:0;padding-top:0;word-break:break-all;">
+                    {tmpl_var name="reason"}
+                    <tmpl_if name="relay"> &middot; {tmpl_var name='relay_txt'}: {tmpl_var name="relay"}</tmpl_if>
+                    <tmpl_if name="client_ip"> &middot; IP: {tmpl_var name="client_ip"}</tmpl_if>
+                    <tmpl_if name="sasl_user"> &middot; {tmpl_var name='sasl_user_txt'}: {tmpl_var name="sasl_user"}</tmpl_if>
+                    <tmpl_if name="size"> &middot; {tmpl_var name="size"}</tmpl_if>
+                    <tmpl_if name="spam_action"> &middot; rspamd: {tmpl_var name="spam_action"} {tmpl_var name="spam_symbols"}</tmpl_if>
+                    &middot; <code>{tmpl_var name="qid"}</code>
+                </td>
+            </tr>
+        </tmpl_loop>
+        <tmpl_unless name="records">
+            <tr class="tbl_row_noresults tbl_row_<tmpl_if name='__EVEN__'}even<tmpl_else>uneven</tmpl_if>">
+                <td colspan="7">{tmpl_var name='globalsearch_noresults_text_txt'}</td>
+            </tr>
+        </tmpl_unless>
+    </tbody>
+    <tfoot>
+        <tr>
+            <td colspan="7"><tmpl_var name="paging"></td>
+        </tr>
+    </tfoot>
+</table>
+</div>
