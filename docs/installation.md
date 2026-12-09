@@ -11,7 +11,7 @@ Install **Mail Insights** in **System → Extensions** on every mail server. The
 Run as root on each mail server:
 
 ```sh
-git clone https://github.com/OWNER/ispconfig-mail-insights.git /root/ispconfig-mail-insights
+git clone https://github.com/dawidryba/ispconfig-mail-insights.git /root/ispconfig-mail-insights
 php /root/ispconfig-mail-insights/bin/install-local.php
 ```
 

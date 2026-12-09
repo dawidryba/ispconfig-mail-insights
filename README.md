@@ -44,7 +44,7 @@ instead of amavis (ISPConfig only parses amavis log lines).
 From the ISPConfig marketplace (**System → Extensions**) or from git on each mail server:
 
 ```sh
-git clone https://github.com/OWNER/ispconfig-mail-insights.git /root/ispconfig-mail-insights
+git clone https://github.com/dawidryba/ispconfig-mail-insights.git /root/ispconfig-mail-insights
 php /root/ispconfig-mail-insights/bin/install-local.php
 ```
 
