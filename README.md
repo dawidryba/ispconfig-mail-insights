@@ -1,4 +1,20 @@
+<div align="center">
+
+<a href="https://www.kr-design.pl"><img src=".github/kr-design.png" alt="KR Design" width="88"></a>
+
 # Mail Insights for ISPConfig
+
+[![CI](https://github.com/dawidryba/ispconfig-mail-insights/actions/workflows/ci.yml/badge.svg)](https://github.com/dawidryba/ispconfig-mail-insights/actions/workflows/ci.yml)
+[![License: BSD-3-Clause](https://img.shields.io/badge/license-BSD--3--Clause-blue)](LICENSE)
+![ISPConfig](https://img.shields.io/badge/ISPConfig-3.3%2B-1e73be)
+![PHP](https://img.shields.io/badge/PHP-7.4%20%E2%80%93%208.5-777bb4?logo=php&logoColor=white)
+![Mail stack](https://img.shields.io/badge/Postfix%20%7C%20Dovecot%20%7C%20rspamd-mail-2e7d32)
+<br>
+![Debian](https://img.shields.io/badge/Debian-12%20%7C%2013-a81d33?logo=debian&logoColor=white)
+![Ubuntu](https://img.shields.io/badge/Ubuntu-22.04%20%7C%2024.04%20%7C%2026.04-e95420?logo=ubuntu&logoColor=white)
+![Languages](https://img.shields.io/badge/panel-EN%20%7C%20PL%20%7C%20DE-555)
+
+</div>
 
 Per-mailbox mail statistics, message tracking, compromised-account protection, spam self-service and a deliverability
 check for ISPConfig mail servers running Postfix, Dovecot and rspamd.
@@ -62,3 +78,14 @@ Details: [docs/installation.md](docs/installation.md).
 ## License
 
 BSD 3-Clause, see [LICENSE](LICENSE).
+
+---
+
+<p align="center">
+  <a href="https://www.kr-design.pl"><img src=".github/kr-design.png" alt="KR Design" width="40"></a><br>
+  Made by <a href="https://www.kr-design.pl">KR Design</a><br>
+  More ISPConfig extensions:
+  <a href="https://github.com/dawidryba/ispconfig-redis">Redis</a> ·
+  <a href="https://github.com/dawidryba/ispconfig-site-tools">Site Tools</a> ·
+  <a href="https://github.com/dawidryba/ispconfig-wp-tools">WP Tools</a>
+</p>
