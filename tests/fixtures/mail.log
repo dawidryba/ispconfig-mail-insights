@@ -17,6 +17,7 @@
 2026-12-03T09:17:00.000001+01:00 mx dovecot: imap-login: Login: user=<anna@example.com>, method=PLAIN, rip=192.0.2.44, lip=10.0.0.10, mpid=1, TLS, session=<a>
 2026-12-03T09:18:00.000001+01:00 mx dovecot: pop3-login: Disconnected: Connection closed (auth failed, 3 attempts in 12 secs): user=<anna@example.com>, method=PLAIN, rip=203.0.113.99, lip=10.0.0.10, session=<b>
 2026-12-03T09:19:00.000001+00:00 mx dovecot: imap-login: Login aborted: Connection closed (auth failed, 1 attempts in 3 secs) (auth_failed): user=<anna@example.com>, method=PLAIN, rip=203.0.113.99, lip=10.0.0.10, TLS, session=<c>
+2026-12-03T09:19:30.000001+01:00 mx dovecot: pop3-login: Logged in: user=<anna@example.com>, method=PLAIN, rip=192.0.2.45, lip=10.0.0.10, mpid=2, secured, session=<d>
 2026-12-03T09:20:00.000001+01:00 mx postfix/smtpd[1004]: 7C0FFEE001: client=mail.partner.example[203.0.113.10]
 2026-12-03T09:20:01.000001+01:00 mx postfix/qmgr[1994827]: 7C0FFEE001: from=<news@partner.example>, size=1000, nrcpt=1 (queue active)
 2026-12-03T09:20:01.000002+01:00 mx postfix/lmtp[1005]: 7C0FFEE001: to=<anna@example.com>, orig_to=<info@example.com>, relay=mx.example.com[private/dovecot-lmtp], delay=0.1, delays=0/0/0/0, dsn=2.0.0, status=sent (250 2.0.0 Saved)

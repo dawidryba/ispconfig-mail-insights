@@ -33,7 +33,9 @@ instead of amavis (ISPConfig only parses amavis log lines).
 
 ## Requirements
 
-- ISPConfig 3.3 or newer, Postfix and Dovecot logging to `/var/log/mail.log` (Debian/Ubuntu default).
+- ISPConfig 3.3 or newer, Postfix and Dovecot 2.3 or 2.4 logging to `/var/log/mail.log` through rsyslog. The ISPConfig
+  autoinstaller and Ubuntu install rsyslog; on a manually installed Debian 12/13 run `apt install rsyslog` (without it
+  the job logs an error once and collects nothing).
 - rspamd for spam verdicts and the send limit (ISPConfig's default since 3.2). Without rspamd, statistics, message
   search, logins and the domain check still work.
 

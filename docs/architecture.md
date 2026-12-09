@@ -36,7 +36,7 @@ in `/var/lib/ispconfig-mailinsights/state.json` and forgets entries after 5 days
 | Postfix qmgr | `QID: from=<…>, size=…, nrcpt=…` | sender, size, sent count |
 | Postfix lmtp/virtual/pipe/local | `QID: to=<…>, relay=…, status=…` | received, spam |
 | Postfix smtp/error | `QID: to=<…>, relay=…, status=…` | delivered, deferred, bounced |
-| Dovecot | `imap-login: Login: user=<…>, rip=…` / `(auth failed, N attempts …)` | logins |
+| Dovecot | `imap-login: Login: user=<…>, rip=…` (Dovecot 2.3) / `imap-login: Logged in: user=<…>, rip=…` (2.4) / `(auth failed, N attempts …)` | logins |
 
 Both ISO 8601 (rsyslog default on Debian 12) and classic syslog timestamps are read. rspamd logs local time without a
 zone; ISPConfig sets PHP to the system time zone, so both logs agree.

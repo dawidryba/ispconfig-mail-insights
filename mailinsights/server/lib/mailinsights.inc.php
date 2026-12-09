@@ -145,7 +145,7 @@ class mailinsights {
 
 	private function dovecot($time, $service, $text) {
 		if(!preg_match('/user=<([^>]+)>/', $text, $user) || !preg_match('/rip=([0-9a-fA-F.:]+)/', $text, $ip)) return;
-		if(strpos($text, 'Login: ') === 0) {
+		if(preg_match('/^(Login|Logged in): /', $text)) {
 			$this->login($time, $user[1], $ip[1], $service, 1, 0);
 		} elseif(preg_match('/\(auth failed, (\d+) attempts?/', $text, $failed)) {
 			$this->login($time, $user[1], $ip[1], $service, 0, (int)$failed[1]);

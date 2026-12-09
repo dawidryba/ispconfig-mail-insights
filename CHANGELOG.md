@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1 – 2026-12-09
+
+- Dovecot 2.4 (Debian 13, Ubuntu 26.04): count successful logins (`Logged in:`), which were missed.
+- Log an error once when `/var/log/mail.log` is missing (Debian without rsyslog).
+
 ## 1.0.0 – 2026-12-03
 
 - Per-mailbox statistics (sent, received, spam, rejected, bounced, send-limit hits, logins, storage) with 24 h, 7 d and

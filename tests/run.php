@@ -56,6 +56,7 @@ check('remote recipients not counted as received', !isset($s["bob@remote.example
 $l = $c->logins;
 check('smtp auth failure', $l["anna@example.com $h09 92.0.2.224 smtp"]['failed'] == 1);
 check('imap login ok', $l["anna@example.com $h09 192.0.2.44 imap"]['ok'] == 1);
+check('dovecot 2.4 login ok', $l["anna@example.com $h09 192.0.2.45 pop3"]['ok'] == 1);
 check('pop3 failure counts attempts', $l["anna@example.com $h09 203.0.113.99 pop3"]['failed'] == 3);
 check('dovecot 2.4 failure format', $l["anna@example.com $h10 203.0.113.99 imap"]['failed'] == 1);
 

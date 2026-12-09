@@ -24,6 +24,9 @@ class cronjob_mailinsights extends cronjob {
 		if(!is_array($state)) $state = array();
 		$offsets = isset($state['offsets']) ? $state['offsets'] : array();
 
+		if(!is_file(mailinsights::MAIL_LOG) && empty($state['missing_log'])) {
+			$app->log('Mail Insights: ' . mailinsights::MAIL_LOG . ' does not exist, install rsyslog', LOGLEVEL_ERROR);
+		}
 		$collector = new mailinsights(isset($state['queue']) ? $state['queue'] : array());
 		foreach(explode("\n", mailinsights::read_new($offsets, 'rspamd', mailinsights::RSPAMD_LOG)) as $line) {
 			$collector->feed_rspamd($line);
@@ -46,7 +49,7 @@ class cronjob_mailinsights extends cronjob {
 		$app->dbmaster->query('DELETE FROM mailinsights_quota WHERE day < CURDATE() - INTERVAL ? DAY', $this->quota_retention_days);
 
 		if(!is_dir(dirname(mailinsights::STATE_FILE))) mkdir(dirname(mailinsights::STATE_FILE), 0700, true);
-		file_put_contents(mailinsights::STATE_FILE, json_encode(array('offsets' => $offsets, 'queue' => $collector->queue)));
+		file_put_contents(mailinsights::STATE_FILE, json_encode(array('offsets' => $offsets, 'queue' => $collector->queue, 'missing_log' => !is_file(mailinsights::MAIL_LOG))));
 
 		parent::onRunJob();
 	}

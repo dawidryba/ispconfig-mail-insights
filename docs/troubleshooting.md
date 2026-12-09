@@ -1,6 +1,7 @@
 # Troubleshooting
 
-**No data** – wait 10 minutes. Check the job: `mysql dbispconfig -e "SELECT * FROM sys_cron WHERE name = 'cronjob_mailinsights'"`
+**No data** – wait 10 minutes. `/var/log/mail.log` must exist (Debian 12+ does not install rsyslog by default:
+`apt install rsyslog`). Check the job: `mysql dbispconfig -e "SELECT * FROM sys_cron WHERE name = 'cronjob_mailinsights'"`
 and the state file `/var/lib/ispconfig-mailinsights/state.json` (offsets must grow). The server must be marked as mail
 server in ISPConfig.
 
